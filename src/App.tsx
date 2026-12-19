@@ -31,6 +31,8 @@ import { SakugaToggle } from './components/SakugaToggle';
 import { DropCard } from './components/DropCard';
 import { SiteFavicon } from './components/SiteFavicon';
 import { CommandPalette } from './components/CommandPalette';
+import { UnlockGate } from './components/UnlockGate';
+import { GATE_CONFIG } from './config/gateConfig';
 
 const SAVED_STORAGE_KEY = 'bookmark_vault_saved_v1';
 const PAGE_STEP = 48;
@@ -59,7 +61,24 @@ async function copyPlainText(text: string): Promise<void> {
 }
 
 export default function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(GATE_CONFIG.storageKey) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [selectedTopic, setSelectedTopic] = useState<'all' | TopicId>('all');
+
+  const handleUnlock = () => {
+    try {
+      localStorage.setItem(GATE_CONFIG.storageKey, 'true');
+    } catch {
+      // ignore storage errors
+    }
+    setUnlocked(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [nsfwEnabled, setNsfwEnabled] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [vfxEnabled, setVfxEnabled] = useState(true);
@@ -350,6 +369,10 @@ export default function App() {
       </header>
 
       <main className="flex-1">
+        {!unlocked ? (
+          <UnlockGate onUnlock={handleUnlock} />
+        ) : (
+        <>
         {/* HERO SECTION — Editorial Asymmetric Split */}
         <section className="max-w-[1300px] mx-auto px-4 sm:px-7 pt-9 sm:pt-12 lg:pt-14 pb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -853,6 +876,8 @@ export default function App() {
             </div>
           )}
         </section>
+        </>
+        )}
       </main>
 
       {/* Footer */}

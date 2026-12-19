@@ -11,7 +11,7 @@ export interface GateAccount {
 }
 
 export const GATE_CONFIG = {
-  requiredPostUrl: 'https://x.com/Forhanvv/status/2132010250152911198',
+  requiredPostUrl: 'https://x.com/Forhanvv/status/2134347115753324700',
 
   requiredPostPreview: {
     authorName: 'Forha',
@@ -46,8 +46,8 @@ export const GATE_CONFIG = {
     },
   ] as [GateAccount, GateAccount],
 
-  storageKey: 'bookmark_vault_unlocked_v2',
-  followStorageKey: 'bookmark_vault_follows_v2',
+  storageKey: 'bookmark_vault_unlocked_v3',
+  followStorageKey: 'bookmark_vault_follows_v3',
 } as const;
 
 const STATUS_URL_REGEX =
